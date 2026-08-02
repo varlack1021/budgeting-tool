@@ -20,6 +20,7 @@ TRANSACTION_DESCIPTION_TO_CATEGORY: dict[str, Categories] = {
     'Spotify': Categories.Subscriptions,
     'COSTCO *Annual Renewal': Categories.Subscriptions,
     'METROPOLITAN DENTAL ARTS': Categories.Subscriptions,
+    'LA FITNESS': Categories.Subscriptions,
 
     # Guilt Free
     'Teng and Sons': Categories.GuiltFree,
