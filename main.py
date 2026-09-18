@@ -8,6 +8,8 @@ from google_drive_service import GoogleDrive
 from datetime import datetime
 import argparse
 import calendar
+import os
+from pathlib import Path
 
 def get_spread_sheet_id(driveService, month):
     now = datetime.now()
@@ -18,27 +20,39 @@ def get_spread_sheet_id(driveService, month):
     file_id = driveService.find_file_by_name(month, folder_id)
     return file_id
 
-def get_command_line_args():
-    parser = argparse.ArgumentParser(description="Get the month name from its number (1-12)")
-    parser.add_argument("month", nargs="?", default=None, type=int, help="Month number (1-12)")
-    args = parser.parse_args()
+def getFilePath():
+    # Automatically locates your system Downloads directory
+    downloads_path = Path.home() / "Downloads"
 
-    if args.month is None:
-        parser.error("No month provided. Please enter a number between 1 and 12.")
+    # Find all CSV files that start with 'Chase' (case-insensitive search)
+    chase_files: list[Path] = []
+
+    for f in downloads_path.glob("*.CSV"):
+        if f.name.lower().startswith("chase"):
+            chase_files.append(f)
     
-    if not 1 <= args.month <= 12:
-        parser.error(f"Invalid month: {args.month}. Please enter a number between 1 and 12.")
-    return args
 
+    if not chase_files:
+        raise FileNotFoundError("No Chase CSV files found in Downloads.")
+
+    # Get the file with the most recent modification time
+    latest_file = max(chase_files, key=lambda f: f.stat().st_mtime)
+
+    return latest_file
+
+def extractMonth(filePath):
+    date = filePath.name.split("_")[-1].split(".")[0]
+    month = date[4:6]
+    return month
 def main():
-    args = get_command_line_args()
     sheetsService = GoogleSheets()
     driveService = GoogleDrive()    
-                     
-    data = getAndProcessData()
-
-    file_id = get_spread_sheet_id(driveService, calendar.month_name[args.month])
     
+    filePath = getFilePath() 
+    month = extractMonth(filePath)
+    data = getAndProcessData(filePath)
+    file_id = get_spread_sheet_id(driveService, calendar.month_name[int(month)])
+
     writeToSheets(sheetsService, data, file_id)
     print("Done")
 main()
