@@ -9,6 +9,9 @@ TRANSACTION_DESCIPTION_TO_CATEGORY: dict[str, Categories] = {
     #Miscellaneous
     'Amazon': Categories.Miscellaneous,
     'COSTCO *ANNUAL RENEWAL': Categories.Miscellaneous,
+    'NEW YORK STATE DMV': Categories.Miscellaneous,
+    'ANNUAL MEMBERSHIP FEE': Categories.Miscellaneous,
+    
     #Insurance
     'USAA': Categories.Insurance,
 
