@@ -36,6 +36,7 @@ TRANSACTION_DESCIPTION_TO_CATEGORY: dict[str, Categories] = {
     'NYCDOT PARKNYC': Categories.Transportation,
     'Petroleum': Categories.Transportation,
     'ULTRA FUEL':  Categories.Transportation,
+    'EXXON ALL AMERICAN MOT': Categories.Transportation,
     
     #Therapy
     'SOUTH SHORE COUNSELING': Categories.Therapy,

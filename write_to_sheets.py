@@ -52,7 +52,8 @@ CATEGORY_BUDGETS: dict[str, int] = {
     Categories.Phone: 103,
     Categories.Miscellaneous: 665,
     Categories.Subscriptions: 150,
-    Categories.Transportation: 200
+    Categories.Transportation: 200,
+    Categories.Therapy: 300
 }
 
 def create_formatted_sheet(sheetsService: GoogleSheets, spread_sheet_id: str, column_properties, sheet_name, col_width, index):
@@ -97,8 +98,8 @@ def writeToSheets(sheetsService: GoogleSheets, data:dict[str, list[Transaction]]
     
     for i in range(2):
         summary_table_values.append([])
-    totalSpent = sum(CATEGORY_BUDGETS.values())
-    summary_table_values.append(["Totals", "=SUM(B2:B7)", totalSpent, f"""={totalSpent}-SUM(B2:B7)""" ])
+    summary_table_values.append(["Totals", "=SUM(B2:B9)", "=SUM(C2:C9)", "=SUM(D2:D9)" ])
     sheetsService.writeToSheet(spread_sheet_id, "Summary", summary_table_values)
 
+    print(f"Sheet updated: https://docs.google.com/spreadsheets/d/{spread_sheet_id}/edit")
     
