@@ -11,6 +11,7 @@ class Categories(str, Enum):
     Miscellaneous='Miscellaneous'# Amazon
     Phone='Phone'
     Subscriptions='Subscriptions' #Crunchyroll, Spotify, icloud, triple A, costco membership dues, obsidian
+    Therapy='Therapy'
     Transportation='Transportation'
 
 class Transaction(TypedDict):

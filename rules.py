@@ -6,6 +6,7 @@ TRANSACTION_DESCIPTION_TO_CATEGORY: dict[str, Categories] = {
     # Groceries
     'Costco': Categories.Groceries,
     'STEWLEONARD': Categories.Groceries,
+    'SQ *THE BAGEL PLACE': Categories.Groceries,
     #Miscellaneous
     'Amazon': Categories.Miscellaneous,
     'COSTCO *ANNUAL RENEWAL': Categories.Miscellaneous,
@@ -35,7 +36,9 @@ TRANSACTION_DESCIPTION_TO_CATEGORY: dict[str, Categories] = {
     'NYCDOT PARKNYC': Categories.Transportation,
     'Petroleum': Categories.Transportation,
     'ULTRA FUEL':  Categories.Transportation,
-
+    
+    #Therapy
+    'SOUTH SHORE COUNSELING': Categories.Therapy,
     #Phone
     'TMOBILE': Categories.Phone
 }
